@@ -1,5 +1,7 @@
 require('dotenv').config();
 
+const dns = require('dns');
+dns.setServers(['1.1.1.1', '8.8.8.8']);
 
 const express = require('express');
 const mongoose = require('mongoose');
@@ -10,6 +12,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
+
 
 // Routes
 app.use('/api/url', urlRouter);
